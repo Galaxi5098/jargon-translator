@@ -1,0 +1,108 @@
+/* Corporate Jargon Translator - Content Styles */
+
+/* Highlight mode */
+.cjt-highlight {
+  background: rgba(255, 200, 50, 0.15);
+  border-bottom: 1.5px dashed rgba(255, 180, 0, 0.5);
+  cursor: help;
+  position: relative;
+  border-radius: 2px;
+  transition: background 0.15s;
+}
+
+.cjt-highlight:hover {
+  background: rgba(255, 200, 50, 0.3);
+}
+
+/* Tooltip */
+.cjt-highlight::after {
+  content: attr(data-cjt-translation);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  font-family: -apple-system, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  border-radius: 6px;
+  border: 1px solid #2a2a4a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+  z-index: 2147483646;
+}
+
+/* Tooltip arrow */
+.cjt-highlight::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  border: 4px solid transparent;
+  border-top-color: #1a1a2e;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+  z-index: 2147483646;
+}
+
+.cjt-highlight:hover::after,
+.cjt-highlight:hover::before {
+  opacity: 1;
+}
+
+/* Replace mode */
+.cjt-replaced {
+  color: #22bb66;
+  font-weight: 500;
+  position: relative;
+  cursor: help;
+}
+
+.cjt-replaced::after {
+  content: "was: " attr(data-cjt-original);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  background: #1a1a2e;
+  color: #999;
+  font-family: -apple-system, system-ui, sans-serif;
+  font-size: 11px;
+  font-style: italic;
+  white-space: nowrap;
+  border-radius: 6px;
+  border: 1px solid #2a2a4a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+  z-index: 2147483646;
+}
+
+.cjt-replaced::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  border: 4px solid transparent;
+  border-top-color: #1a1a2e;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+  z-index: 2147483646;
+}
+
+.cjt-replaced:hover::after,
+.cjt-replaced:hover::before {
+  opacity: 1;
+}
